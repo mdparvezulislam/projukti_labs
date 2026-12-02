@@ -53,6 +53,42 @@ export const VERIFIED_PORTFOLIO_PROJECTS = [
     isPublished: true,
   },
   {
+    id: "prj_description_generator",
+    slug: "projukti-description-generator",
+    title: "Projukti Description Generator",
+    category: "AI SaaS & E-commerce Automation",
+    badge: "Live Platform",
+    projectType: "In-House SaaS Platform",
+    overview:
+      "An AI-powered bilingual (Bangla + English) e-commerce product description and SEO pack generator. Accepts a product name, photo, or URL, runs live Google Search research via Gemini, and produces original descriptions, specs tables, FAQs, and social captions with automated quality verification.",
+    metrics: [
+      { label: "Live URL", value: "d.projuktilabs.tech" },
+      { label: "AI Pipeline", value: "5-Stage Grounded" },
+      { label: "Languages", value: "Bangla + English" },
+      { label: "Runtime", value: "Cloudflare Workers" },
+    ],
+    stack: [
+      "Next.js App Router (ViNext)",
+      "React 19",
+      "Gemini API (@google/genai)",
+      "Cloudflare Workers",
+      "Cloudflare KV",
+      "Tailwind CSS v4",
+      "Drizzle ORM",
+    ],
+    deliverables: [
+      "Multimodal product intake from text, photo upload, or live URL import with SSRF protection",
+      "5-stage Gemini pipeline with Google Search grounding and source deep-read verification",
+      "Bilingual Bangla + English SEO packs, specs tables, buyer FAQs, and social captions",
+      "Automated deterministic & AI quality scoring with HTML sanitization and JSON/CSV/Markdown export",
+    ],
+    linkUrl: "https://d.projuktilabs.tech",
+    linkText: "Launch Studio (d.projuktilabs.tech)",
+    isFeatured: true,
+    sortOrder: 1,
+    isPublished: true,
+  },
+  {
     id: "prj_01",
     slug: "unique-store-bd",
     title: "Unique Store BD",
@@ -86,7 +122,7 @@ export const VERIFIED_PORTFOLIO_PROJECTS = [
     linkUrl: "https://uniquestorebd.com",
     linkText: "View Project",
     isFeatured: true,
-    sortOrder: 1,
+    sortOrder: 2,
     isPublished: true,
   },
   {
@@ -117,77 +153,10 @@ export const VERIFIED_PORTFOLIO_PROJECTS = [
       "Zero server-side search result persistence architecture with direct client memory streaming",
       "Multi-source asynchronous download queue and stream manager with automated verification",
     ],
-    linkUrl: "/portfolio",
+    linkUrl: "/portfolio#prj_02",
     linkText: "Technical Overview",
-    isFeatured: true,
-    sortOrder: 2,
-    isPublished: true,
-  },
-  {
-    id: "prj_03",
-    slug: "all-in-one-shop",
-    title: "All In One Shop (AIO)",
-    category: "E-commerce & Telegram Platform",
-    badge: "Prototype",
-    projectType: "Founder-owned Platform",
-    overview:
-      "An integrated commerce platform combining a modern web storefront with an automated Telegram bot through a shared backend architecture and centralized PostgreSQL database.",
-    metrics: [
-      { label: "Channels", value: "Web + Telegram" },
-      { label: "Database", value: "PostgreSQL 16" },
-      { label: "Deployment", value: "Docker / Dokploy" },
-      { label: "Status", value: "In Development" },
-    ],
-    stack: [
-      "Next.js 16",
-      "Python Telegram Bot",
-      "PostgreSQL 16",
-      "Docker Compose",
-      "Tailwind CSS v4",
-    ],
-    deliverables: [
-      "Centralized product catalog and order processing synchronized across web and Telegram",
-      "Asynchronous Telegram bot customer workflows for order placement and status updates",
-      "Containerized deployment environment with persistent storage and backup planning",
-    ],
-    linkUrl: "/portfolio",
-    linkText: "Architecture Details",
     isFeatured: true,
     sortOrder: 3,
-    isPublished: true,
-  },
-  {
-    id: "prj_04",
-    slug: "multi-domain-checker",
-    title: "Multi-Domain Checker Platform",
-    category: "Developer Utility & Audit Suite",
-    badge: "Prototype",
-    projectType: "Software Tool / Developer Utility",
-    overview:
-      "An engineering-focused platform designed for structured domain auditing, multi-target batch processing, and secure administration with role-based access control.",
-    metrics: [
-      { label: "Framework", value: "FastAPI / Python" },
-      { label: "Audit Suite", value: "v3.0 Suite" },
-      { label: "Processing", value: "Batch Async" },
-      { label: "Access Control", value: "Strict RBAC" },
-    ],
-    stack: [
-      "Python 3.12",
-      "FastAPI",
-      "Docker",
-      "Pytest",
-      "React",
-      "SQLite / Supabase",
-    ],
-    deliverables: [
-      "Multi-target batch processing workflows with strict upload verification and record limits",
-      "Comprehensive audit logging, role-based access control, and sensitive data redaction",
-      "Tested asynchronous auditing pipeline delivering structured output and status reports",
-    ],
-    linkUrl: "/portfolio",
-    linkText: "Technical Overview",
-    isFeatured: true,
-    sortOrder: 4,
     isPublished: true,
   },
   {
@@ -857,7 +826,10 @@ export async function syncCmsContentToDatabase() {
     }
   }
 
-  // 5. Upsert Verified Portfolio Projects
+  // 5. Remove deprecated portfolio projects and upsert Verified Portfolio Projects
+  await db.delete(portfolioProjects).where(eq(portfolioProjects.id, "prj_03"));
+  await db.delete(portfolioProjects).where(eq(portfolioProjects.id, "prj_04"));
+
   for (const p of VERIFIED_PORTFOLIO_PROJECTS) {
     const existingPrj = await db.select().from(portfolioProjects).where(eq(portfolioProjects.id, p.id)).limit(1);
     if (existingPrj.length > 0) {

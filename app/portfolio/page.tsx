@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -10,6 +11,19 @@ export const metadata = {
   title: "Portfolio & Engineering Work | Projukti Labs",
   description:
     "Explore our portfolio of verified digital platforms, developer utilities, and software prototypes developed by Projukti Labs.",
+};
+
+const PROJECT_PREVIEWS: Record<string, { src: string; alt: string; domain: string }> = {
+  prj_projukti_landing: {
+    src: "/images/products/projukti-landing/dashboard-orders.webp",
+    alt: "Projukti Landing Orders & BD Courier Fraud Guard Dashboard",
+    domain: "lp.projuktilabs.tech",
+  },
+  prj_description_generator: {
+    src: "/images/products/description-generator/studio.png",
+    alt: "Projukti Description Generator AI Studio",
+    domain: "d.projuktilabs.tech",
+  },
 };
 
 export default async function PortfolioPage() {
@@ -70,6 +84,8 @@ export default async function PortfolioPage() {
             ? "info"
             : "outline";
 
+          const preview = PROJECT_PREVIEWS[project.id];
+
           return (
             <Card
               key={project.id}
@@ -77,6 +93,32 @@ export default async function PortfolioPage() {
               className="border-border bg-card shadow-[0_2px_8px_rgba(0,0,0,0.03)] dark:shadow-none hover:shadow-md hover:border-border-hover transition-all duration-200 overflow-hidden"
             >
               <div className="p-4 sm:p-7 space-y-6">
+                {/* Optional Live Visual Preview */}
+                {preview && (
+                  <div className="rounded-xl border border-border overflow-hidden bg-surface-muted/40">
+                    <div className="bg-surface-elevated border-b border-border px-3.5 py-2 flex items-center justify-between text-[11px] font-mono text-text-muted">
+                      <div className="flex items-center gap-1.5">
+                        <span className="h-2 w-2 rounded-full bg-rose-500/70" />
+                        <span className="h-2 w-2 rounded-full bg-amber-500/70" />
+                        <span className="h-2 w-2 rounded-full bg-emerald-500/70" />
+                        <span className="ml-1.5 font-semibold text-text-primary">{preview.domain}</span>
+                      </div>
+                      <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
+                        Live Production UI
+                      </span>
+                    </div>
+                    <div className="relative aspect-[16/8] sm:aspect-[16/7] w-full bg-surface">
+                      <Image
+                        src={preview.src}
+                        alt={preview.alt}
+                        fill
+                        className="object-cover object-top"
+                        sizes="(max-width: 1024px) 100vw, 960px"
+                      />
+                    </div>
+                  </div>
+                )}
+
                 {/* Title & Metadata Row */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-4 sm:pb-5">
                   <div className="space-y-1.5">
