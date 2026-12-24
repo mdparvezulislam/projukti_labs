@@ -77,7 +77,7 @@ export function ContactForm() {
           <Badge variant="accent">Message Received Successfully</Badge>
           <h3 className="text-2xl font-bold text-text-primary">Thank you, {fullName}!</h3>
           <p className="text-text-muted text-sm max-w-md mx-auto leading-relaxed">
-            Your inquiry has been queued for review by our lead software architect. We will review your requirements
+            We&apos;ve received your message and will reply as soon as possible.
             and respond within 24 business hours.
           </p>
         </div>

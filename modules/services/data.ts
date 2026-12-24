@@ -70,7 +70,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
           "Complete Meta Pixel and Conversions API (CAPI) setup on your verified business account",
           "Google Analytics 4 enhanced event tracking and scroll depth measurement",
           "Fluid responsive design across mobile (320px+), tablet, and desktop viewports",
-          "Bot-protected lead capture form with instant email and webhook notification routing",
+          "Spam-protected inquiry form with instant email alerts",
           "Technical SEO foundation: Open Graph tags, JSON-LD structured data, sitemap, and robots.txt",
           "14-day post-launch event tracking verification and technical warranty support",
         ],
@@ -597,12 +597,12 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
   {
     id: "cat_ai_automation",
     slug: "ai-automation",
-    name: "AI & Workflow Automation",
-    tagline: "Intelligent AI pipelines, document processing, and background event automations.",
+    name: "Smart Business Tools",
+    tagline: "Simple helper tools to save time on daily tasks and paperwork.",
     description:
-      "Pragmatic custom AI and background workers to streamline business operations and reduce manual overhead.",
+      "Practical tools that help your team handle repetitive work faster and with fewer mistakes.",
     status: "coming_soon",
-    iconName: "Cpu",
+    iconName: "Wrench",
     services: [],
   },
   {

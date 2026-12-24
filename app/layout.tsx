@@ -41,15 +41,15 @@ const caveat = Caveat({
 export const metadata: Metadata = {
   metadataBase: new URL("https://projuktilabs.tech"),
   title: {
-    default: "Projukti Labs | Building Digital Solutions. Engineering the Future.",
+    default: "Projukti Labs | Fast Websites & Online Stores Built Simply",
     template: "%s | Projukti Labs",
   },
   description:
-    "Projukti Labs is a technology-focused digital solutions studio building modern websites, e-commerce platforms, business applications and practical software solutions.",
+    "We build clean, fast websites, online shops, and practical business tools that are easy to use and help your business grow.",
   openGraph: {
-    title: "Projukti Labs | Building Digital Solutions. Engineering the Future.",
+    title: "Projukti Labs | Fast Websites & Online Stores Built Simply",
     description:
-      "Technology-focused digital solutions studio building modern websites, e-commerce platforms, business applications and practical software solutions.",
+      "Clean, fast websites, online shops, and practical business tools made easy to understand and use.",
     url: "https://projuktilabs.tech",
     siteName: "Projukti Labs",
     locale: "en_US",
@@ -58,9 +58,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Projukti Labs | Building Digital Solutions. Engineering the Future.",
+    title: "Projukti Labs | Fast Websites & Online Stores Built Simply",
     description:
-      "Technology-focused digital solutions studio building modern websites, e-commerce platforms, business applications and practical software solutions.",
+      "Clean, fast websites, online shops, and practical business tools made easy to understand and use.",
   },
 };
 
@@ -74,13 +74,13 @@ const jsonLd = {
       url: "https://projuktilabs.tech",
       logo: "https://projuktilabs.tech/logo.png",
       description:
-        "Technology-focused digital solutions studio building modern websites, e-commerce platforms, business applications and practical software solutions.",
+        "Clean, fast websites, online shops, and practical business tools made easy to understand and use.",
       email: "contact@projuktilabs.tech",
       founder: {
         "@type": "Person",
         "@id": "https://projuktilabs.tech/#founder",
         name: "Md Parvezul Islam",
-        jobTitle: "Founder & Principal Software Architect",
+        jobTitle: "Founder",
         url: "https://projuktilabs.tech/founder",
       },
       contactPoint: {
@@ -93,7 +93,7 @@ const jsonLd = {
       "@type": "Person",
       "@id": "https://projuktilabs.tech/#founder",
       name: "Md Parvezul Islam",
-      jobTitle: "Founder & Principal Software Architect",
+      jobTitle: "Founder",
       worksFor: {
         "@id": "https://projuktilabs.tech/#organization",
       },

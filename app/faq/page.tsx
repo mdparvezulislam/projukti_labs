@@ -3,77 +3,91 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { AccordionItem } from "@/components/ui/accordion";
 import { ArrowRight, HelpCircle } from "lucide-react";
-import { getCmsFaqs } from "@/lib/cms";
-import { VERIFIED_FAQS } from "@/lib/cms/seed";
 
 export const metadata = {
-  title: "Frequently Asked Questions (FAQ) | Projukti Labs",
+  title: "FAQ",
   description:
-    "Clear answers regarding our software engineering services, pricing models, payment methods, maintenance SLAs, and source code ownership.",
+    "Simple, clear answers about pricing, timelines, ownership, and ongoing support.",
 };
 
-export default async function FAQPage() {
-  const dbFaqs = await getCmsFaqs();
+const FAQ_GROUPS = [
+  {
+    category: "Getting Started",
+    items: [
+      {
+        q: "How do we start a project?",
+        a: "Send us a short message or fill out the quote form. We'll reply within 24 hours with a simple plan, price, and timeline.",
+      },
+      {
+        q: "I don't know much about websites. Can you still help?",
+        a: "Yes! Most of our clients are business owners, not tech experts. We explain everything in simple words and handle the hard parts for you.",
+      },
+      {
+        q: "How long does it take to finish a website?",
+        a: "A single product page usually takes 5 to 7 days. A full online store usually takes 2 to 4 weeks, depending on your needs.",
+      },
+    ],
+  },
+  {
+    category: "Pricing & Ownership",
+    items: [
+      {
+        q: "Are there any hidden fees or sales commissions?",
+        a: "No. You agree to a clear price before we start, and we never take a percentage of your store sales.",
+      },
+      {
+        q: "How can I pay?",
+        a: "We accept bKash, Nagad, bank transfer, and international cards for global clients.",
+      },
+      {
+        q: "Do I own my website after it is built?",
+        a: "Yes. Once the project is completed, your website, domain, and store data belong 100% to you.",
+      },
+    ],
+  },
+  {
+    category: "After Launch",
+    items: [
+      {
+        q: "Can I update products or text myself later?",
+        a: "Yes. We give you a simple dashboard so you can change photos, prices, and orders easily from your phone.",
+      },
+      {
+        q: "Do you offer support after launch?",
+        a: "Yes. We offer optional monthly care plans for backups, safety checks, and quick updates whenever you need help.",
+      },
+    ],
+  },
+];
 
-  // Group faqs by category
-  let categories: { category: string; items: { id: string; question: string; answer: string }[] }[] = [];
-  if (dbFaqs.length > 0) {
-    const categoryMap = new Map<string, { id: string; question: string; answer: string }[]>();
-    for (const f of dbFaqs) {
-      const list = categoryMap.get(f.category) ?? [];
-      list.push({ id: f.id, question: f.question, answer: f.answer });
-      categoryMap.set(f.category, list);
-    }
-    categories = Array.from(categoryMap.entries()).map(([category, items]) => ({
-      category,
-      items,
-    }));
-  } else {
-    const categoryMap = new Map<string, { id: string; question: string; answer: string }[]>();
-    for (let i = 0; i < VERIFIED_FAQS.length; i++) {
-      const f = VERIFIED_FAQS[i];
-      const list = categoryMap.get(f.category) ?? [];
-      list.push({ id: `seed-${i}`, question: f.question, answer: f.answer });
-      categoryMap.set(f.category, list);
-    }
-    categories = Array.from(categoryMap.entries()).map(([category, items]) => ({
-      category,
-      items,
-    }));
-  }
-
+export default function FAQPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-8 sm:py-14 space-y-10 sm:space-y-12">
-      {/* 1. Header */}
+    <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-8 sm:py-14 space-y-10 sm:space-y-12">
       <div className="text-center space-y-3 max-w-2xl mx-auto">
-        <Badge variant="accent">TRANSPARENT ANSWERS</Badge>
+        <Badge variant="accent">FAQ</Badge>
         <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-text-primary">
-          Frequently Asked Questions
+          Common Questions
         </h1>
         <p className="text-text-secondary text-sm sm:text-base">
-          Clear answers about how we estimate projects, architect software, accept payments, and provide long-term
-          technical support.
+          Short, honest answers about working with us.
         </p>
       </div>
 
-      {/* 2. FAQ Categories & Items */}
-      <div className="space-y-8 sm:space-y-10">
-        {categories.map((cat, catIdx) => (
-          <div key={cat.category} className="space-y-6">
-            <h2 className="text-xl font-bold text-text-primary flex items-center gap-2 border-b border-border pb-3">
+      <div className="space-y-8">
+        {FAQ_GROUPS.map((group, gIdx) => (
+          <div key={group.category} className="space-y-3">
+            <h2 className="text-lg font-bold text-text-primary flex items-center gap-2 pb-2 border-b border-border">
               <HelpCircle className="h-5 w-5 text-brand-orange-strong dark:text-accent" />
-              {cat.category}
+              {group.category}
             </h2>
             <div className="space-y-3">
-              {cat.items.map((item, itemIdx) => (
+              {group.items.map((item, iIdx) => (
                 <AccordionItem
-                  key={item.id}
-                  title={item.question}
-                  defaultOpen={catIdx === 0 && itemIdx === 0}
+                  key={item.q}
+                  title={item.q}
+                  defaultOpen={gIdx === 0 && iIdx === 0}
                 >
-                  <p className="text-sm text-text-secondary leading-relaxed whitespace-pre-line">
-                    {item.answer}
-                  </p>
+                  <p className="text-sm text-text-secondary leading-relaxed">{item.a}</p>
                 </AccordionItem>
               ))}
             </div>
@@ -81,24 +95,22 @@ export default async function FAQPage() {
         ))}
       </div>
 
-      {/* 3. CTA Footer */}
-      <div className="rounded-2xl border border-border bg-card p-6 sm:p-10 text-center space-y-4 shadow-sm">
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-text-primary">
-          Have a Question Not Listed Here?
+      <div className="rounded-3xl border border-border bg-card p-7 sm:p-10 text-center space-y-4 shadow-warm-sm">
+        <h2 className="text-2xl font-extrabold text-text-primary">
+          Still Have a Question?
         </h2>
-        <p className="text-text-secondary text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-          Contact our team directly. We are happy to discuss custom technical requirements, integrations, or specific
-          architecture considerations.
+        <p className="text-sm sm:text-base text-text-secondary max-w-md mx-auto">
+          Send us a message anytime. We&apos;re happy to help.
         </p>
-        <div className="flex flex-wrap justify-center gap-4">
-          <Button size="lg" variant="primary" asChild>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Button size="lg" variant="primary" asChild className="rounded-xl min-h-[44px]">
             <Link href="/contact">
-              Contact Us Directly
+              Message Us
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>
-          <Button size="lg" variant="outline" asChild>
-            <Link href="/get-a-quote">Request a Project Quote</Link>
+          <Button size="lg" variant="outline" asChild className="rounded-xl bg-card min-h-[44px]">
+            <Link href="/get-a-quote">Get a Quote</Link>
           </Button>
         </div>
       </div>

@@ -11,11 +11,10 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
-  { href: "/services/projukti-landing", label: "Projukti Landing", isProduct: true },
-  { href: "/portfolio", label: "Portfolio" },
+  { href: "/services/projukti-landing", label: "Store Builder", isProduct: true },
+  { href: "/portfolio", label: "Our Work" },
   { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
-  { href: "/founder", label: "Founder" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
 ];
@@ -57,8 +56,8 @@ export function SiteHeader() {
               >
                 <span>{link.label}</span>
                 {link.isProduct && (
-                  <span className="text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-brand-orange text-white leading-none">
-                    SaaS
+                  <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-brand-orange text-white leading-none">
+                    New
                   </span>
                 )}
               </Link>
@@ -112,8 +111,8 @@ export function SiteHeader() {
                 >
                   <span>{link.label}</span>
                   {link.isProduct && (
-                    <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-brand-orange text-white leading-none">
-                      Flagship SaaS
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-brand-orange text-white leading-none">
+                      Featured
                     </span>
                   )}
                 </Link>

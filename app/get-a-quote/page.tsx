@@ -1,12 +1,12 @@
 import { Suspense } from "react";
 import { Badge } from "@/components/ui/badge";
 import { QuoteForm } from "@/components/forms/quote-form";
-import { ShieldCheck, Clock, FileText } from "lucide-react";
+import { ShieldCheck, Clock, Wallet } from "lucide-react";
 
 export const metadata = {
-  title: "Request a Project Quotation | Projukti Labs",
+  title: "Get a Free Quote",
   description:
-    "Submit your project requirements to receive a structured Scope of Work (SOW), technical architecture plan, and transparent milestone quote.",
+    "Tell us what you need and get a clear price estimate and timeline within 24 hours.",
 };
 
 interface PageProps {
@@ -27,49 +27,45 @@ async function QuoteFormContainer({
 export default function GetAQuotePage({ searchParams }: PageProps) {
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-8 sm:py-14 space-y-8 sm:space-y-10">
-      {/* 1. Header */}
-      <div className="text-center space-y-3 max-w-3xl mx-auto">
-        <Badge variant="accent">STRUCTURED CONSULTATION</Badge>
+      <div className="text-center space-y-3 max-w-2xl mx-auto">
+        <Badge variant="accent">Free Quote</Badge>
         <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-text-primary">
-          Request a Project Quotation
+          Tell Us About Your Project
         </h1>
         <p className="text-sm sm:text-base text-text-secondary leading-relaxed">
-          Submit your project requirements, target timeline, and budget. Our lead software architect will review your
-          specifications and provide a formal Scope of Work (SOW) within 24 business hours.
+          Fill in a few quick details. We&apos;ll send back a clear plan, timeline, and price within 24 hours.
         </p>
       </div>
 
-      {/* 2. Trust Highlights */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="flex items-center gap-3 rounded-lg border border-border/80 bg-surface/40 p-4">
-          <Clock className="h-5 w-5 text-accent shrink-0" />
+        <div className="flex items-center gap-3 rounded-2xl border border-border bg-card p-4 shadow-warm-sm">
+          <Clock className="h-5 w-5 text-brand-orange-strong dark:text-accent shrink-0" />
           <div className="text-xs">
-            <span className="font-semibold text-text-primary block">24-Hour Architecture Review</span>
-            <span className="text-text-muted">Direct analysis by our lead engineer</span>
+            <span className="font-bold text-text-primary block">24-Hour Reply</span>
+            <span className="text-text-secondary">Fast, personal response</span>
           </div>
         </div>
 
-        <div className="flex items-center gap-3 rounded-lg border border-border/80 bg-surface/40 p-4">
-          <FileText className="h-5 w-5 text-accent shrink-0" />
+        <div className="flex items-center gap-3 rounded-2xl border border-border bg-card p-4 shadow-warm-sm">
+          <Wallet className="h-5 w-5 text-brand-orange-strong dark:text-accent shrink-0" />
           <div className="text-xs">
-            <span className="font-semibold text-text-primary block">Fixed Milestones</span>
-            <span className="text-text-muted">Zero hidden fees or surprise billings</span>
+            <span className="font-bold text-text-primary block">Clear Pricing</span>
+            <span className="text-text-secondary">No hidden charges</span>
           </div>
         </div>
 
-        <div className="flex items-center gap-3 rounded-lg border border-border/80 bg-surface/40 p-4">
-          <ShieldCheck className="h-5 w-5 text-accent shrink-0" />
+        <div className="flex items-center gap-3 rounded-2xl border border-border bg-card p-4 shadow-warm-sm">
+          <ShieldCheck className="h-5 w-5 text-brand-orange-strong dark:text-accent shrink-0" />
           <div className="text-xs">
-            <span className="font-semibold text-text-primary block">100% Code Ownership</span>
-            <span className="text-text-muted">Full repository &amp; database handover</span>
+            <span className="font-bold text-text-primary block">100% Yours</span>
+            <span className="text-text-secondary">Full ownership on handover</span>
           </div>
         </div>
       </div>
 
-      {/* 3. Form Component with Suspense Boundary */}
       <Suspense
         fallback={
-          <div className="h-96 rounded-xl border border-border bg-surface/30 animate-pulse" />
+          <div className="h-96 rounded-2xl border border-border bg-surface/30 animate-pulse" />
         }
       >
         <QuoteFormContainer searchParams={searchParams} />

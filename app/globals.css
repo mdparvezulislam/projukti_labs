@@ -31,6 +31,79 @@
   }
 }
 
+@keyframes icon-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes icon-bounce {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  40% {
+    transform: translateY(-5px) scale(1.04);
+  }
+  65% {
+    transform: translateY(1px) scale(0.98);
+  }
+}
+
+@keyframes icon-wiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-6deg);
+  }
+  75% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes icon-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 125, 12, 0.22);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 7px rgba(255, 125, 12, 0);
+  }
+}
+
+@keyframes icon-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.16);
+  }
+  50% {
+    box-shadow: 0 0 14px 2px rgba(22, 163, 74, 0.22);
+  }
+}
+
+.icon-motion-float {
+  animation: icon-float 3.6s ease-in-out infinite;
+}
+
+.icon-motion-bounce {
+  animation: icon-bounce 3.2s ease-in-out infinite;
+}
+
+.icon-motion-wiggle {
+  animation: icon-wiggle 3.8s ease-in-out infinite;
+}
+
+.icon-motion-pulse {
+  animation: icon-pulse 2.8s ease-in-out infinite;
+}
+
+.icon-motion-glow {
+  animation: icon-glow 3s ease-in-out infinite;
+}
+
 :root,
 [data-theme="light"] {
   /* Default: ChaiCode Warm Ambient Cream System (Light UI) */

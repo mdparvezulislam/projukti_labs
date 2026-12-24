@@ -9,7 +9,7 @@ import { getCmsBlogPosts } from "@/lib/cms";
 export const instant = false;
 
 export const metadata = {
-  title: "প্রযুক্তি ব্লগ ও টেকনোলজি ইনসাইটস | Projukti Labs",
+  title: "প্রযুক্তি ব্লগ ও সহজ গাইড",
   description:
     "বাংলাদেশি উদ্যোক্তা ও ব্যবসার জন্য আধুনিক ওয়েব আর্কিটেকচার, ই-কমার্স, মেটা পিক্সেল ট্র্যাকিং এবং ওয়েবসাইট পারফরম্যান্স বিষয়ক বিশ্লেষণধর্মী ব্লগ।",
   openGraph: {
@@ -51,15 +51,14 @@ export default async function BlogIndexPage({ searchParams }: BlogPageProps) {
       {/* 1. Editorial Hero */}
       <div className="max-w-3xl space-y-3.5">
         <div className="inline-flex items-center gap-2">
-          <Badge variant="accent">TECHNOLOGY &amp; ARCHITECTURE INSIGHTS</Badge>
-          <span className="font-mono text-xs text-text-muted">Projukti Labs Editorial</span>
+          <Badge variant="accent">Blog &amp; Guides</Badge>
+          <span className="text-xs text-text-muted">Helpful Articles</span>
         </div>
         <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-text-primary leading-tight">
-          Engineering, Commerce &amp; Architecture Insights
+          Simple Guides for Growing Online
         </h1>
         <p className="text-sm sm:text-base text-text-secondary leading-relaxed">
-          Technical deep-dives, e-commerce architectures, conversion tracking breakdowns, and web performance guides
-          from the engineers at Projukti Labs.
+          Easy-to-read tips on websites, online stores, faster pages, and getting more orders.
         </p>
       </div>
 
@@ -221,23 +220,22 @@ export default async function BlogIndexPage({ searchParams }: BlogPageProps) {
       </div>
 
       {/* 5. Consultation & Quote CTA Banner */}
-      <div className="rounded-3xl border border-brand-orange/30 dark:border-accent/40 bg-card/95 dark:bg-surface/80 p-8 sm:p-12 text-center space-y-6 shadow-md backdrop-blur-xs">
+      <div className="rounded-3xl border border-brand-orange/30 dark:border-accent/40 bg-card/95 dark:bg-surface/80 p-8 sm:p-12 text-center space-y-5 shadow-md backdrop-blur-xs">
         <h2 className="text-2xl sm:text-3xl font-bold text-text-primary">
-          Need a High-Performance Digital Solution for Your Business?
+          Need a Fast Website or Online Store?
         </h2>
         <p className="text-text-secondary text-sm sm:text-base max-w-xl mx-auto">
-          Discuss your technical specifications, timeline, and milestones with our software architects to receive a
-          transparent Scope of Work (SOW) proposal.
+          Share a few details about your business and we&apos;ll reply with a clear plan and price within 24 hours.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
-          <Button variant="primary" asChild className="shadow-xs">
+          <Button variant="primary" asChild className="rounded-xl shadow-xs">
             <Link href="/get-a-quote">
-              Request a Project Quote
+              Get a Free Quote
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>
-          <Button variant="outline" asChild className="bg-card">
-            <Link href="/services">Explore Our Services</Link>
+          <Button variant="outline" asChild className="rounded-xl bg-card">
+            <Link href="/services">See Services</Link>
           </Button>
         </div>
       </div>
